@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#05070d" />
+<title>Boss Arena 3D</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="stylesheet" href="./style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D arena"></canvas>
+
+<div id="hud" class="hud">
+  <div class="hud-top">
+    <div class="hp-wrap">
+      <div class="hp-row"><span class="lbl">HERO</span><b id="hero-hp-txt">100</b></div>
+      <div class="bar hero"><i id="hero-hp"></i></div>
+    </div>
+    <div class="boss-wrap">
+      <div class="hp-row"><span class="lbl">BOSS</span><b id="boss-hp-txt">100</b></div>
+      <div class="bar boss"><i id="boss-hp"></i></div>
+      <div class="bar stagger"><i id="boss-stagger"></i></div>
+      <div class="phase-row"><span id="phase-txt">PHASE 1</span><span id="stagger-txt"></span></div>
+    </div>
+    <button id="debug-btn" class="debug-btn" type="button">DBG</button>
+  </div>
+
+  <div id="boss-cast" class="boss-cast hidden"><i></i><span></span></div>
+
+  <div id="stick-zone" class="stick-zone">
+    <div id="stick-base" class="stick-base hidden"><div id="stick-knob" class="stick-knob"></div></div>
+  </div>
+
+  <div class="actions">
+    <button id="dash-btn" class="act dash" type="button">DASH</button>
+    <button id="attack-btn" class="act attack" type="button">HIT</button>
+    <button id="ult-btn" class="act ult" type="button">ULT</button>
+  </div>
+
+  <div id="ult-hint" class="ult-hint hidden">TAKE AIM · RELEASE</div>
+
+  <div id="banner" class="banner hidden"><h1></h1><p></p><button id="again" type="button">RETRY</button></div>
+
+  <pre id="debug" class="debug hidden"></pre>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
